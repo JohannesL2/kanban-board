@@ -164,13 +164,13 @@ export default function Task({ task, sectionId, deleteTask, updateTask, onTaskCl
             `}
         >
 
-        <div className='flex justify-between items-start w-full gap-2'>
+        <div className='flex flex-wrap justify-between items-center w-full gap-x-2 gap-y-1'>
             <div className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0 ${priorityColor.bg} ${priorityColor.text}`}>
                 <span className={`w-1.5 h-1.5 rounded-full ${priorityColor.dot}`} />
                 {priorityColor.label}
             </div>
 
-        <div className='flex items-start gap-2 flex-1 min-w-0'>
+        <div className='order-last flex items-start gap-2 w-full min-w-0'>
             <input
                 type='checkbox'
                 checked={done}
@@ -180,7 +180,7 @@ export default function Task({ task, sectionId, deleteTask, updateTask, onTaskCl
                 className='accent-green-500 w-5 h-5 rounded-md cursor-pointer shrink-0 mt-0.5'
             />
 
-    <div className='relative flex flex-col px-2 flex-1 min-w-0' onPointerDown={(e) => e.stopPropagation()}>
+    <div className='relative flex flex-col flex-1 min-w-0 text-left' onPointerDown={(e) => e.stopPropagation()}>
         {isEditing ? (
             <input
                 value={text}
@@ -203,8 +203,8 @@ export default function Task({ task, sectionId, deleteTask, updateTask, onTaskCl
                 className={`
                     block
                     w-full
-                    truncate 
-                    
+                    wrap-anywhere
+
                     cursor-text
                     text-zinc-100
                     dark:text-zinc-100
@@ -233,16 +233,7 @@ export default function Task({ task, sectionId, deleteTask, updateTask, onTaskCl
                         animate={{ opacity: 1, height: "auto" }} 
                         exit={{ opacity: 0, height: 0 }} 
                         transition={{ duration: 0.16 }} 
-                        className={`
-                            /* 1. Typography constraints */
-                            line-clamp-2 
-                            break-words
-                            
-                            /* 2. Existing styling classes */
-                            text-sm 
-                            text-zinc-400 
-                            mt-2 
-                        `} 
+                        className="mt-2 wrap-anywhere text-sm text-zinc-400"
                     >
                         {task.description} 
                     </motion.p> 
